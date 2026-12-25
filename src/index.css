@@ -1,2 +1,21 @@
 
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Manrope:wght@400;600;700&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #121110;
+  --color-surface: #1e1b18;
+  --color-line: #3a342e;
+  --color-cream: #f5f0e7;
+  --color-muted: #bdb4a7;
+  --color-brass: #e0ae5f;
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ink text-cream font-sans antialiased;
+  }
+}

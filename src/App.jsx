@@ -2,11 +2,11 @@
 function App() {
   
   return (
-    <>
-      <section id="center">
-        <h1 className="text-3xl font-bold underline">Hello world!</h1>
-      </section>
-    </>
+    <main className="p-6 text-4xl text-brass">
+      <h1 className="font-display" >NextChair</h1>
+      <p className="mt-2 text-muted">Book your chair</p>
+    </main>
+
   );
 }
 
