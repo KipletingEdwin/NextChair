@@ -1,11 +1,10 @@
 
-import { useState } from 'react'
+
 //import { services } from '../../data/services'
 import { formatPrice } from '../../lib/formatPrice'
 import { services } from '../../data/service'
 
-export const ServiceList = () => {
-  const [selectedId, setSelectedId] = useState(null)
+export const ServiceList = ({ selectedId, onSelect, onContinue }) => {
 
   return (
     <>
@@ -17,8 +16,8 @@ export const ServiceList = () => {
             <li key={service.id}>
               <button
                 type="button"
-                onClick={() => setSelectedId(service.id)}
-                aria-pressed={isSelected}
+                onClick={() => onSelect(service.id)}
+                //aria-pressed={isSelected}
                 className={`flex w-full cursor-pointer items-center justify-between rounded-2xl border bg-surface p-4 text-left ${
                   isSelected ? 'border-brass' : 'border-line'
                 }`}
@@ -40,6 +39,7 @@ export const ServiceList = () => {
         type="button"
         disabled={selectedId === null}
         className="mt-6 w-full cursor-pointer rounded-full bg-brass py-4 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-40"
+        onClick={onContinue}
       >
         Continue
       </button>
