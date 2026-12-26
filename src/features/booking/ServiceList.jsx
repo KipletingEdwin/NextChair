@@ -1,6 +1,4 @@
 
-
-//import { services } from '../../data/services'
 import { formatPrice } from '../../lib/formatPrice'
 import { services } from '../../data/service'
 
