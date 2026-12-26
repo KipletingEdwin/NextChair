@@ -1,0 +1,5 @@
+
+export const barbers = [
+  { id: 1, name: 'Sam' },
+  { id: 2, name: 'Alex' },
+]

@@ -1,17 +1,22 @@
 
-
-import { useState } from "react";
-import { services } from "../data/service";
-import { ServiceList } from "../features/booking/ServiceList";
-import TimePicker from "../features/booking/TimePicker";
-import DetailsForm from "../features/booking/DetailsForm";
+import { useState } from 'react'
+import { ServiceList } from '../features/booking/ServiceList'
+import BarberPicker from '../features/booking/BarberPicker'
+import TimePicker from '../features/booking/TimePicker'
+import DetailsForm from '../features/booking/DetailsForm'
+// import  services  from '../data/services'
+import { services } from '../data/service'
+import { barbers } from '../data/barbers'
 
 export default function BookingPage() {
-  const [selectedId, setSelectedId] = useState(null);
-  const [step, setStep] = useState(1);
-  const service = services.find((s) => s.id === selectedId);
-  const [selectedTime, setSelectedTime] = useState(null);
-  const [customer, setCustomer] = useState(null);
+  const [step, setStep] = useState(1)
+  const [selectedId, setSelectedId] = useState(null)
+  const [barberId, setBarberId] = useState(null)
+  const [selectedTime, setSelectedTime] = useState(null)
+  const [customer, setCustomer] = useState(null)
+
+  const service = services.find((s) => s.id === selectedId)
+  const barber = barbers.find((b) => b.id === barberId)
 
   return (
     <main className="mx-auto max-w-md p-6">
@@ -27,21 +32,18 @@ export default function BookingPage() {
 
       {step === 2 && (
         <>
-          <p className="mt-6 text-muted">{service.name}: pick a time</p>
+          <p className="mt-6 text-muted">{service.name}: pick a barber and time</p>
+          <BarberPicker selectedBarberId={barberId} onSelect={setBarberId} />
           <TimePicker selectedTime={selectedTime} onSelect={setSelectedTime} />
           <button
             type="button"
-            disabled={!selectedTime}
+            disabled={!barberId || !selectedTime}
             onClick={() => setStep(3)}
-            className="mt-6 w-full cursor-pointer rounded-full bg-brass py-4 font-bold text-ink disabled:opacity-40"
+            className="mt-6 w-full cursor-pointer rounded-full bg-brass py-4 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             Continue
           </button>
-          <button
-            type="button"
-            className="mt-4 underline"
-            onClick={() => setStep(1)}
-          >
+          <button type="button" className="mt-4 underline" onClick={() => setStep(1)}>
             Back
           </button>
         </>
@@ -50,14 +52,10 @@ export default function BookingPage() {
       {step === 3 && !customer && (
         <>
           <p className="mt-6 text-muted">
-            {service.name} at {selectedTime}
+            {service.name} with {barber.name} at {selectedTime}
           </p>
           <DetailsForm onConfirm={setCustomer} />
-          <button
-            type="button"
-            className="mt-4 underline"
-            onClick={() => setStep(2)}
-          >
+          <button type="button" className="mt-4 underline" onClick={() => setStep(2)}>
             Back
           </button>
         </>
@@ -65,9 +63,9 @@ export default function BookingPage() {
 
       {customer && (
         <p className="mt-6">
-          Thanks, {customer.name}. Your {service.name} is at {selectedTime}.
+          Thanks, {customer.name}. Your {service.name} with {barber.name} is at {selectedTime}.
         </p>
       )}
     </main>
-  );
+  )
 }
