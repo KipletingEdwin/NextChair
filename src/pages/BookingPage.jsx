@@ -4,9 +4,9 @@ import { ServiceList } from '../features/booking/ServiceList'
 import BarberPicker from '../features/booking/BarberPicker'
 import TimePicker from '../features/booking/TimePicker'
 import DetailsForm from '../features/booking/DetailsForm'
-// import  services  from '../data/services'
 import { services } from '../data/service'
 import { barbers } from '../data/barbers'
+import DatePicker from '../features/booking/DatePicker'
 
 export default function BookingPage() {
   const [step, setStep] = useState(1)
@@ -14,6 +14,7 @@ export default function BookingPage() {
   const [barberId, setBarberId] = useState(null)
   const [selectedTime, setSelectedTime] = useState(null)
   const [customer, setCustomer] = useState(null)
+  const [selectedDay, setSelectedDay] = useState(null);
 
   const service = services.find((s) => s.id === selectedId)
   const barber = barbers.find((b) => b.id === barberId)
@@ -34,10 +35,11 @@ export default function BookingPage() {
         <>
           <p className="mt-6 text-muted">{service.name}: pick a barber and time</p>
           <BarberPicker selectedBarberId={barberId} onSelect={setBarberId} />
+          <DatePicker selectedDay={selectedDay} onSelect={setSelectedDay}   />
           <TimePicker selectedTime={selectedTime} onSelect={setSelectedTime} />
           <button
             type="button"
-            disabled={!barberId || !selectedTime}
+            disabled={!barberId || !selectedDay || !selectedTime}
             onClick={() => setStep(3)}
             className="mt-6 w-full cursor-pointer rounded-full bg-brass py-4 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
@@ -63,7 +65,7 @@ export default function BookingPage() {
 
       {customer && (
         <p className="mt-6">
-          Thanks, {customer.name}. Your {service.name} with {barber.name} is at {selectedTime}.
+          Thanks, {customer.name}. Your {service.name} with {barber.name} is  on {selectedDay} at {selectedTime}.
         </p>
       )}
     </main>
